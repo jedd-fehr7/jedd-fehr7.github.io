@@ -1,5 +1,7 @@
 /* Jedd Fehr — Resume Brief
-   Lightweight vanilla JS: copy email, resume PDF fallback, focus toggle. */
+   Vanilla JS, no dependencies: focus filter with sliding thumb, clipboard copy,
+   resume.pdf download + print fallback, live clock, scroll progress, card
+   spotlight, and section rail scroll-spy. */
 
 (() => {
   'use strict';
@@ -18,12 +20,27 @@
   const filterSections = Array.from(document.querySelectorAll('[data-filter-section]'));
   const countEl = document.getElementById('focus-count');
   const statusEl = document.getElementById('focus-status');
+  const focusGroup = document.querySelector('.focus-group');
+  const focusThumb = focusGroup ? focusGroup.querySelector('.focus-thumb') : null;
 
   let activeFocus = 'all';
   let focusBeforePrint = null;
 
   function matchesFocus(tags, focus) {
     return focus === 'all' || String(tags || '').split(/\s+/).includes(focus);
+  }
+
+  function positionThumb() {
+    if (!focusGroup || !focusThumb) return;
+    const active = pills.find((pill) => pill.dataset.focus === activeFocus);
+    if (!active) return;
+    const groupRect = focusGroup.getBoundingClientRect();
+    const pillRect = active.getBoundingClientRect();
+    if (pillRect.width === 0) return;
+    const x = pillRect.left - groupRect.left - focusGroup.clientLeft;
+    focusThumb.style.width = `${pillRect.width}px`;
+    focusThumb.style.transform = `translateX(${x}px)`;
+    focusThumb.classList.add('is-ready');
   }
 
   function animateIn(el) {
@@ -77,6 +94,8 @@
       pill.tabIndex = isActive ? 0 : -1;
     });
 
+    positionThumb();
+
     const parts = [];
     if (counts.role) parts.push(`${counts.role} ${counts.role === 1 ? 'role' : 'roles'}`);
     if (counts.strength) parts.push(`${counts.strength} ${counts.strength === 1 ? 'strength' : 'strengths'}`);
@@ -95,7 +114,6 @@
     pill.addEventListener('click', () => applyFocus(pill.dataset.focus));
   });
 
-  const focusGroup = document.querySelector('.focus-group');
   if (focusGroup) {
     focusGroup.addEventListener('keydown', (event) => {
       const currentIndex = pills.findIndex((pill) => pill.dataset.focus === activeFocus);
@@ -117,6 +135,15 @@
       applyFocus(next.dataset.focus);
       next.focus();
     });
+  }
+
+  window.addEventListener('resize', positionThumb);
+  window.addEventListener('load', positionThumb);
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(positionThumb).catch(() => {});
+  }
+  if (focusGroup && 'ResizeObserver' in window) {
+    new ResizeObserver(positionThumb).observe(focusGroup);
   }
 
   // Printing should always include every section; restore the visitor's filter afterwards.
@@ -204,26 +231,27 @@
 
   /* ------------------------------------------------------------------ *
    * Download Resume PDF — falls back to window.print() when resume.pdf
-   * is not present next to index.html.
+   * is not present next to index.html. Supports multiple download links.
    * ------------------------------------------------------------------ */
 
-  const downloadLink = document.getElementById('download-resume');
+  const downloadLinks = Array.from(document.querySelectorAll('[data-resume-download]'));
   let resumeState = 'unknown'; // 'unknown' | 'available' | 'missing'
   let resumeCheck = null;
 
-  function syncDownloadLink() {
-    if (!downloadLink) return;
-    if (resumeState === 'missing') {
-      downloadLink.dataset.state = 'print';
-      downloadLink.setAttribute('href', '#');
-      downloadLink.removeAttribute('download');
-      downloadLink.setAttribute('title', 'No resume.pdf found — opens a print-ready view (choose “Save as PDF”)');
-    } else {
-      delete downloadLink.dataset.state;
-      downloadLink.setAttribute('href', './resume.pdf');
-      downloadLink.setAttribute('download', 'Jedd_Fehr_Resume.pdf');
-      downloadLink.removeAttribute('title');
-    }
+  function syncDownloadLinks() {
+    downloadLinks.forEach((link) => {
+      if (resumeState === 'missing') {
+        link.dataset.state = 'print';
+        link.setAttribute('href', '#');
+        link.removeAttribute('download');
+        link.setAttribute('title', 'No resume.pdf found — opens a print-ready view (choose “Save as PDF”)');
+      } else {
+        delete link.dataset.state;
+        link.setAttribute('href', './resume.pdf');
+        link.setAttribute('download', 'Jedd_Fehr_Resume.pdf');
+        link.removeAttribute('title');
+      }
+    });
   }
 
   function checkResume() {
@@ -237,7 +265,7 @@
       } catch (_) {
         resumeState = 'missing';
       }
-      syncDownloadLink();
+      syncDownloadLinks();
       return resumeState;
     })();
     return resumeCheck;
@@ -253,19 +281,123 @@
     link.remove();
   }
 
-  if (downloadLink) {
+  if (downloadLinks.length) {
     checkResume();
 
-    downloadLink.addEventListener('click', async (event) => {
-      if (resumeState === 'available') return; // Let the browser download the PDF natively.
-      event.preventDefault();
-      const state = resumeState === 'missing' ? 'missing' : await checkResume();
-      if (state === 'available') {
-        triggerDownload();
-      } else {
-        window.print();
-      }
+    downloadLinks.forEach((link) => {
+      link.addEventListener('click', async (event) => {
+        if (resumeState === 'available') return; // Let the browser download the PDF natively.
+        event.preventDefault();
+        const state = resumeState === 'missing' ? 'missing' : await checkResume();
+        if (state === 'available') {
+          triggerDownload();
+        } else {
+          window.print();
+        }
+      });
     });
+  }
+
+  /* ------------------------------------------------------------------ *
+   * Live clock (St. Paul / Twin Cities time)
+   * ------------------------------------------------------------------ */
+
+  const clockEl = document.getElementById('live-clock');
+  if (clockEl) {
+    try {
+      const timeFmt = new Intl.DateTimeFormat('en-US', {
+        timeZone: 'America/Chicago',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hourCycle: 'h23'
+      });
+      const tzFmt = new Intl.DateTimeFormat('en-US', {
+        timeZone: 'America/Chicago',
+        timeZoneName: 'short'
+      });
+      const tick = () => {
+        const now = new Date();
+        const tzPart = tzFmt.formatToParts(now).find((part) => part.type === 'timeZoneName');
+        const tz = tzPart ? tzPart.value : 'CT';
+        clockEl.textContent = `STP ${timeFmt.format(now)} ${tz}`;
+      };
+      tick();
+      window.setInterval(tick, 1000);
+    } catch (_) {
+      // Keep the static placeholder if Intl time zones are unavailable.
+    }
+  }
+
+  /* ------------------------------------------------------------------ *
+   * Scroll progress bar
+   * ------------------------------------------------------------------ */
+
+  const progressEl = document.querySelector('.scroll-progress');
+  if (progressEl) {
+    let progressTicking = false;
+    const updateProgress = () => {
+      progressTicking = false;
+      const doc = document.documentElement;
+      const max = doc.scrollHeight - window.innerHeight;
+      const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      progressEl.style.transform = `scaleX(${ratio})`;
+    };
+    window.addEventListener('scroll', () => {
+      if (!progressTicking) {
+        progressTicking = true;
+        window.requestAnimationFrame(updateProgress);
+      }
+    }, { passive: true });
+    window.addEventListener('resize', updateProgress);
+    updateProgress();
+  }
+
+  /* ------------------------------------------------------------------ *
+   * Cursor spotlight on cards (pointer devices)
+   * ------------------------------------------------------------------ */
+
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (finePointer) {
+    document.addEventListener('pointermove', (event) => {
+      const target = event.target instanceof Element ? event.target.closest('.card') : null;
+      if (!target) return;
+      const rect = target.getBoundingClientRect();
+      target.style.setProperty('--mx', `${event.clientX - rect.left}px`);
+      target.style.setProperty('--my', `${event.clientY - rect.top}px`);
+    }, { passive: true });
+  }
+
+  /* ------------------------------------------------------------------ *
+   * Section rail scroll-spy (wide screens)
+   * ------------------------------------------------------------------ */
+
+  const railLinks = Array.from(document.querySelectorAll('.rail__item'));
+  const railSections = railLinks
+    .map((link) => {
+      const href = link.getAttribute('href') || '';
+      return href.startsWith('#') ? document.getElementById(href.slice(1)) : null;
+    })
+    .filter(Boolean);
+
+  if (railLinks.length && railSections.length && 'IntersectionObserver' in window) {
+    const setActiveRail = (id) => {
+      railLinks.forEach((link) => {
+        const on = link.getAttribute('href') === `#${id}`;
+        link.classList.toggle('is-active', on);
+        if (on) link.setAttribute('aria-current', 'true');
+        else link.removeAttribute('aria-current');
+      });
+    };
+
+    setActiveRail(railSections[0].id);
+    const railObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) setActiveRail(entry.target.id);
+      });
+    }, { rootMargin: '-38% 0px -56% 0px', threshold: 0 });
+
+    railSections.forEach((section) => railObserver.observe(section));
   }
 
   /* ------------------------------------------------------------------ *

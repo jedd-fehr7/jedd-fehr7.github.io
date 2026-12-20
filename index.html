@@ -3,29 +3,32 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Jedd Fehr — Resume | Data Engineering &amp; Operations</title>
-  <meta name="description" content="Resume brief for Jedd Fehr — B.S. Computer Science candidate (Spring 2027) focused on data engineering, operations, and leadership. Based in St. Paul / Twin Cities, MN.">
+  <title>Jedd Fehr — Data Engineering &amp; Operations | Resume Brief</title>
+  <meta name="description" content="Resume brief for Jedd Fehr — B.S. Computer Science candidate (Spring 2027) building data platforms, automated workflows, and high-ownership operations. Based in St. Paul / Twin Cities, MN.">
   <meta name="author" content="Jedd Fehr">
   <meta name="theme-color" content="#0B0F17">
   <meta property="og:type" content="profile">
-  <meta property="og:title" content="Jedd Fehr — Resume Brief">
+  <meta property="og:title" content="Jedd Fehr — Data Engineering &amp; Operations">
   <meta property="og:description" content="B.S. Computer Science Candidate (Spring 2027) | Data Engineering &amp; Operations">
+  <meta property="og:url" content="https://jedd-fehr7.github.io/">
   <meta property="og:locale" content="en_US">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0F17'/%3E%3Ctext x='32' y='42' font-family='Arial,Helvetica,sans-serif' font-size='26' font-weight='700' fill='%2338BDF8' text-anchor='middle'%3EJF%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
-  <noscript><style>.focus-bar { display: none !important; }</style></noscript>
+  <noscript><style>.focus-bar, .rail, .scroll-progress { display: none !important; } .hero__cursor { display: none !important; }</style></noscript>
 </head>
 <body data-focus="all">
+  <div class="scroll-progress" aria-hidden="true"></div>
   <a class="skip-link" href="#main">Skip to resume</a>
 
   <!-- Top status & action bar -->
   <header class="topbar">
     <div class="topbar__inner">
       <div class="topbar__status">
+        <a class="brand" href="#main" aria-label="Jedd Fehr — back to top">JF</a>
         <p class="status-badge">
           <span class="status-dot" aria-hidden="true"></span>
           <span>AVAILABLE FOR SPRING 2027 INDUSTRY CAPSTONE</span>
@@ -41,7 +44,7 @@
           <svg class="icon icon-check" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polyline points="20 6 9 17 4 12"/></svg>
           <span class="btn__label">Copy Email</span>
         </button>
-        <a class="btn btn--primary" id="download-resume" href="./resume.pdf" download="Jedd_Fehr_Resume.pdf">
+        <a class="btn btn--primary" id="download-resume" href="./resume.pdf" download="Jedd_Fehr_Resume.pdf" data-resume-download>
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           <span class="btn__label">Download Resume PDF</span>
         </a>
@@ -55,11 +58,12 @@
       <div class="focus-bar__inner">
         <span class="focus-bar__label" id="focus-label">FOCUS</span>
         <div class="focus-group" role="group" aria-labelledby="focus-label">
+          <span class="focus-thumb" aria-hidden="true"></span>
           <button class="pill is-active" type="button" data-focus="all" aria-pressed="true">ALL</button>
           <button class="pill" type="button" data-focus="leadership" aria-pressed="false">LEADERSHIP &amp; OPS</button>
           <button class="pill" type="button" data-focus="data" aria-pressed="false">DATA &amp; TECH</button>
         </div>
-        <p class="focus-bar__count" id="focus-count" aria-hidden="true">4 ROLES · 4 STRENGTHS · 3 SKILL GROUPS</p>
+        <p class="focus-bar__count" id="focus-count" aria-hidden="true">3 ROLES · 4 STRENGTHS · 5 SKILL GROUPS</p>
         <p class="sr-only" id="focus-status" role="status" aria-live="polite"></p>
       </div>
     </div>
@@ -67,13 +71,25 @@
     <div class="page">
       <!-- Hero / Resume header -->
       <section class="hero" aria-labelledby="hero-name">
+        <div class="hero__stage" aria-hidden="true"><div class="hero__floor"></div></div>
+
         <div class="hero__id">
-          <p class="kicker"><span class="kicker__mark" aria-hidden="true"></span>Resume Brief <span aria-hidden="true">//</span> Spring 2027</p>
-          <h1 id="hero-name">Jedd Fehr</h1>
+          <p class="eyebrow">
+            <span class="eyebrow__badge">BRIEF 00</span>
+            <span class="eyebrow__line" aria-hidden="true"></span>
+            <span>Executive Resume <span aria-hidden="true">//</span> Spring 2027</span>
+          </p>
+          <h1 class="hero__name" id="hero-name">
+            <span class="hero__first">Jedd</span>
+            <span class="hero__last">Fehr</span><span class="hero__cursor" aria-hidden="true"></span>
+          </h1>
           <p class="hero__headline">
             <span class="hero__headline-part">B.S. Computer Science Candidate (Spring 2027)</span>
             <span class="hero__sep" aria-hidden="true">|</span>
             <span class="hero__headline-part">Data Engineering &amp; Operations</span>
+          </p>
+          <p class="hero__summary">
+            I build reliable data workflows and calm, high-ownership operations — pairing <strong>Snowflake pipelines and LLM-assisted analytics</strong> with front-line IT support and residence-life leadership across the Twin Cities.
           </p>
           <ul class="hero__contact" aria-label="Contact information">
             <li>
@@ -107,34 +123,109 @@
               </a>
             </li>
           </ul>
+          <div class="hero__actions">
+            <a class="btn btn--primary btn--lg" href="./resume.pdf" download="Jedd_Fehr_Resume.pdf" data-resume-download>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span class="btn__label">Download Resume PDF</span>
+            </a>
+            <a class="btn btn--ghost btn--lg" href="#experience">
+              <span class="btn__label">Explore experience</span>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+            </a>
+          </div>
         </div>
 
-        <dl class="telemetry" aria-label="At a glance">
-          <div class="telemetry__item">
-            <dt>GPA / 4.00</dt>
-            <dd>3.93</dd>
+        <!-- Live telemetry console -->
+        <aside class="console" aria-label="Signal brief: key metrics">
+          <div class="console__bar">
+            <span class="console__title">Signal Brief</span>
+            <span class="console__clock" id="live-clock" aria-hidden="true">STP --:--:--</span>
           </div>
-          <div class="telemetry__item">
-            <dt>User records queried</dt>
-            <dd>9,000+</dd>
+          <div class="console__body">
+            <div class="console__gauge" aria-hidden="true">
+              <svg class="gauge" viewBox="0 0 140 140">
+                <defs>
+                  <linearGradient id="gaugeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#38BDF8"/>
+                    <stop offset="58%" stop-color="#7DD3FC"/>
+                    <stop offset="100%" stop-color="#10B981"/>
+                  </linearGradient>
+                </defs>
+                <circle class="gauge__ticks" cx="70" cy="70" r="63"/>
+                <circle class="gauge__track" cx="70" cy="70" r="51"/>
+                <circle class="gauge__value" cx="70" cy="70" r="51" pathLength="100"/>
+              </svg>
+              <div class="console__gauge-text">
+                <span class="console__gauge-num">3.93</span>
+                <span class="console__gauge-label">GPA // 4.00</span>
+              </div>
+            </div>
+            <div class="console__readouts">
+              <div class="readout">
+                <div class="readout__row">
+                  <span class="readout__label">Accounts administered</span>
+                  <span class="readout__value">9,000+</span>
+                </div>
+                <div class="readout__bar" aria-hidden="true"><span style="--val: 92%"></span></div>
+              </div>
+              <div class="readout readout--emerald">
+                <div class="readout__row">
+                  <span class="readout__label">Departmental profit lift</span>
+                  <span class="readout__value readout__value--emerald">+200%</span>
+                </div>
+                <div class="readout__bar" aria-hidden="true"><span style="--val: 100%"></span></div>
+              </div>
+              <div class="readout readout--plain">
+                <div class="readout__row">
+                  <span class="readout__label">Medica · Data Platform Engineering Intern</span>
+                  <span class="readout__value readout__value--sm">2026</span>
+                </div>
+              </div>
+            </div>
           </div>
-          <div class="telemetry__item">
-            <dt>Medica Data Platform Engineering Intern</dt>
-            <dd>2026</dd>
+          <div class="console__wave" aria-hidden="true">
+            <svg viewBox="0 0 360 44" preserveAspectRatio="none" focusable="false">
+              <defs>
+                <linearGradient id="waveGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#38BDF8" stop-opacity=".15"/>
+                  <stop offset="55%" stop-color="#38BDF8" stop-opacity=".95"/>
+                  <stop offset="100%" stop-color="#10B981" stop-opacity=".95"/>
+                </linearGradient>
+              </defs>
+              <path class="wave__fill" d="M0,35 L18,29 L36,31 L54,21 L72,25 L90,15 L108,19 L126,11 L144,17 L162,9 L180,14 L198,7 L216,13 L234,19 L252,13 L270,23 L288,19 L306,27 L324,23 L342,31 L360,27 L360,44 L0,44 Z"/>
+              <path class="wave__line" d="M0,35 L18,29 L36,31 L54,21 L72,25 L90,15 L108,19 L126,11 L144,17 L162,9 L180,14 L198,7 L216,13 L234,19 L252,13 L270,23 L288,19 L306,27 L324,23 L342,31 L360,27"/>
+            </svg>
           </div>
-          <div class="telemetry__item">
-            <dt>Resident Assistant, UNWSP</dt>
-            <dd>2026–27</dd>
+          <div class="console__foot">
+            <span class="console__status"><span class="status-dot status-dot--sm" aria-hidden="true"></span> SYS STATUS: ONLINE</span>
+            <span>St. Paul / Twin Cities, MN</span>
           </div>
-        </dl>
+        </aside>
       </section>
+    </div>
 
+    <!-- Signal ticker -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker__track">
+        <div class="ticker__group">
+          <span>Snowflake</span><i>◆</i><span>LLM Agents</span><i>◆</i><span>Automic</span><i>◆</i><span>Streamlit</span><i>◆</i><span>PowerBI</span><i>◆</i><span>ETL / ELT</span><i>◆</i><span>S2T Reconciliation</span><i>◆</i><span>Active Directory</span><i>◆</i><span>JAMF</span><i>◆</i><span>Resident Assistant</span><i>◆</i><span>+200% Profit Lift</span><i>◆</i><span>Leadership &amp; Ops</span><i>◆</i>
+        </div>
+        <div class="ticker__group">
+          <span>Snowflake</span><i>◆</i><span>LLM Agents</span><i>◆</i><span>Automic</span><i>◆</i><span>Streamlit</span><i>◆</i><span>PowerBI</span><i>◆</i><span>ETL / ELT</span><i>◆</i><span>S2T Reconciliation</span><i>◆</i><span>Active Directory</span><i>◆</i><span>JAMF</span><i>◆</i><span>Resident Assistant</span><i>◆</i><span>+200% Profit Lift</span><i>◆</i><span>Leadership &amp; Ops</span><i>◆</i>
+        </div>
+      </div>
+    </div>
+
+    <div class="page page--body">
       <!-- 01 · Leadership & Interpersonal Strengths -->
-      <section class="section" aria-labelledby="strengths-title" data-filter-section>
+      <section class="section" id="strengths" aria-labelledby="strengths-title" data-filter-section>
         <header class="section__head">
-          <span class="section__num" aria-hidden="true">01</span>
-          <h2 id="strengths-title">Leadership &amp; Interpersonal Strengths</h2>
-          <span class="section__rule" aria-hidden="true"></span>
+          <span class="section__ghost" aria-hidden="true">01</span>
+          <div class="section__titles">
+            <p class="section__kicker">Leadership // Soft Skills</p>
+            <h2 id="strengths-title">Leadership &amp; Interpersonal Strengths</h2>
+          </div>
+          <span class="section__meta" aria-hidden="true">[ 4 SIGNALS ]</span>
         </header>
         <div class="strengths-grid">
           <article class="card strength" data-filter-item="strength" data-tags="leadership">
@@ -145,7 +236,7 @@
               <span class="strength__n" aria-hidden="true">S-01</span>
             </div>
             <h3>Stakeholder &amp; Client Communication</h3>
-            <p>Experienced translating business goals into clear technical deliverables for healthcare analytics teams at <strong>Medica</strong> and e-commerce clients at <strong>Reelware Creative</strong>.</p>
+            <p>Experienced translating business goals into clear technical deliverables for healthcare analytics stakeholders at <strong>Medica</strong> and faculty, staff, and campus partners at <strong>UNWSP</strong>.</p>
           </article>
 
           <article class="card strength" data-filter-item="strength" data-tags="leadership">
@@ -184,164 +275,341 @@
       </section>
 
       <!-- 02 · Professional Experience -->
-      <section class="section" aria-labelledby="experience-title" data-filter-section>
+      <section class="section" id="experience" aria-labelledby="experience-title" data-filter-section>
         <header class="section__head">
-          <span class="section__num" aria-hidden="true">02</span>
-          <h2 id="experience-title">Professional Experience</h2>
-          <span class="section__rule" aria-hidden="true"></span>
+          <span class="section__ghost" aria-hidden="true">02</span>
+          <div class="section__titles">
+            <p class="section__kicker">Track Record // Roles</p>
+            <h2 id="experience-title">Professional Experience</h2>
+          </div>
+          <span class="section__meta" aria-hidden="true">[ 3 ROLES ]</span>
         </header>
         <div class="timeline">
-          <article class="card role" data-filter-item="role" data-tags="data leadership">
-            <header class="role__head">
+          <!-- R-01 Medica -->
+          <div class="tl-item" data-filter-item="role" data-tags="data leadership">
+            <span class="tl-item__dot" aria-hidden="true"></span>
+            <article class="card role">
+              <div class="role__top">
+                <span class="role__index" aria-hidden="true">R-01</span>
+                <span class="role__date"><time datetime="2026-05">May 2026 – Aug 2026</time></span>
+                <span class="role__loc">Minnetonka, MN</span>
+                <ul class="tags" aria-label="Focus tags">
+                  <li><span class="tag tag--data">DATA &amp; TECH</span></li>
+                  <li><span class="tag tag--leadership">LEADERSHIP &amp; OPS</span></li>
+                </ul>
+              </div>
               <h3 class="role__heading">
                 <span class="role__org">Medica</span>
                 <span class="role__title">Data Platform Engineering Intern</span>
               </h3>
-              <p class="role__date"><time datetime="2026">Summer 2026</time></p>
-              <ul class="tags" aria-label="Focus tags">
-                <li><span class="tag tag--data">DATA &amp; TECH</span></li>
-                <li><span class="tag tag--leadership">LEADERSHIP &amp; OPS</span></li>
+              <ul class="role__bullets">
+                <li>Partnered with business and data stakeholders to build automated <strong>S2T and pharmacy claim reconciliation</strong> stored procedures scheduled via <strong>Automic</strong>.</li>
+                <li>Engineered custom <strong>LLM agents in Snowflake</strong> to analyze cash-flow trends across all lines of business and automate invoice and customer data lookups.</li>
+                <li>Built an interactive <strong>Streamlit</strong> stop-loss analysis tool over enterprise claim data and <strong>PowerBI</strong> revenue reporting dashboards that gave leadership visibility into Medicaid revenue, financial performance, and predictive trends.</li>
+                <li>Implemented data quality checks and automated email alerting, resolving discrepancies through enterprise workload automation and job scheduling.</li>
               </ul>
-            </header>
-            <ul class="role__bullets">
-              <li>Partnered with business and data stakeholders to build automated <strong>S2T and pharmacy claim reconciliation</strong> stored procedures scheduled via Automic.</li>
-              <li>Built custom <strong>LLM agents in Snowflake</strong>, an interactive <strong>Streamlit</strong> stop-loss analysis tool, and <strong>PowerBI</strong> revenue reporting dashboards for leadership decision-making.</li>
-            </ul>
-          </article>
+              <div class="role__stack">
+                <span class="role__stack-label">Stack</span>
+                <ul class="chips chips--sm" aria-label="Medica stack">
+                  <li class="chip">Snowflake</li>
+                  <li class="chip">Oracle</li>
+                  <li class="chip">SQL</li>
+                  <li class="chip">Python</li>
+                  <li class="chip">Automic</li>
+                  <li class="chip">Streamlit</li>
+                  <li class="chip">PowerBI</li>
+                  <li class="chip">Claude Code</li>
+                  <li class="chip">CI/CD</li>
+                  <li class="chip">Agile</li>
+                </ul>
+              </div>
+            </article>
+          </div>
 
-          <article class="card role" data-filter-item="role" data-tags="leadership">
-            <header class="role__head">
+          <!-- R-02 Resident Assistant -->
+          <div class="tl-item" data-filter-item="role" data-tags="leadership">
+            <span class="tl-item__dot tl-item__dot--emerald" aria-hidden="true"></span>
+            <article class="card role">
+              <div class="role__top">
+                <span class="role__index" aria-hidden="true">R-02</span>
+                <span class="role__date"><time datetime="2026">2026 – 2027</time></span>
+                <span class="role__loc">Roseville, MN</span>
+                <ul class="tags" aria-label="Focus tags">
+                  <li><span class="tag tag--leadership">LEADERSHIP &amp; OPS</span></li>
+                </ul>
+              </div>
               <h3 class="role__heading">
                 <span class="role__org">University of Northwestern – St. Paul</span>
                 <span class="role__title">Resident Assistant</span>
               </h3>
-              <p class="role__date"><time datetime="2026">2026 – 2027</time></p>
-              <ul class="tags" aria-label="Focus tags">
-                <li><span class="tag tag--leadership">LEADERSHIP &amp; OPS</span></li>
+              <ul class="role__bullets">
+                <li>Fostered an inclusive residence hall community, mentored undergraduate students, mediated conflicts, and collaborated with Residence Life staff on duty operations and event planning.</li>
               </ul>
-            </header>
-            <ul class="role__bullets">
-              <li>Fostered an inclusive residence hall community, mentored undergraduate students, mediated conflicts, and collaborated with Residence Life staff on duty operations and event planning.</li>
-            </ul>
-          </article>
+              <div class="role__stack">
+                <span class="role__stack-label">Core</span>
+                <ul class="chips chips--sm" aria-label="Resident Assistant responsibilities">
+                  <li class="chip">Mentoring</li>
+                  <li class="chip">Conflict Mediation</li>
+                  <li class="chip">Event Planning</li>
+                  <li class="chip">Duty Operations</li>
+                  <li class="chip">Community Building</li>
+                </ul>
+              </div>
+            </article>
+          </div>
 
-          <article class="card role" data-filter-item="role" data-tags="leadership data">
-            <header class="role__head">
+          <!-- R-03 UNWSP Tech Support / Endpoint / AV -->
+          <div class="tl-item" data-filter-item="role" data-tags="leadership data">
+            <span class="tl-item__dot" aria-hidden="true"></span>
+            <article class="card role">
+              <div class="role__top">
+                <span class="role__index" aria-hidden="true">R-03</span>
+                <span class="role__date"><time datetime="2024-11">Nov 2024 – Present</time></span>
+                <span class="role__loc">Roseville, MN</span>
+                <ul class="tags" aria-label="Focus tags">
+                  <li><span class="tag tag--leadership">LEADERSHIP &amp; OPS</span></li>
+                  <li><span class="tag tag--data">DATA &amp; TECH</span></li>
+                </ul>
+              </div>
               <h3 class="role__heading">
                 <span class="role__org">University of Northwestern – St. Paul</span>
                 <span class="role__title">Technical Support, Endpoint &amp; AV Specialist</span>
               </h3>
-              <ul class="tags" aria-label="Focus tags">
-                <li><span class="tag tag--leadership">LEADERSHIP &amp; OPS</span></li>
-                <li><span class="tag tag--data">DATA &amp; TECH</span></li>
+              <ul class="role__bullets">
+                <li>Provided responsive technical and live event <strong>Audio/Visual support</strong> across <strong>Windows, macOS, and Linux</strong> environments — setting up, operating, and troubleshooting microphones, speakers, and projectors for campus events.</li>
+                <li>Managed <strong>Active Directory, Microsoft Entra ID, JAMF, Endpoint Central, and Jira</strong> workflows; administered IAM records for <strong>9,000+ student and employee accounts</strong> and queried user data with Python and SQL.</li>
+                <li>Delivered Tier 1 and Tier 2 help desk support with root-cause analysis and thorough technical documentation while supporting Windows Server administration, hardware refreshes, OS migrations, and network troubleshooting.</li>
+                <li>Led a campus retired-tech sales marketing initiative that <strong>increased departmental profits by 200%</strong>.</li>
               </ul>
-            </header>
-            <ul class="role__bullets">
-              <li>Provided responsive technical and live event <strong>Audio/Visual support</strong> across <strong>Windows, macOS, and Linux</strong> environments.</li>
-              <li>Managed <strong>Active Directory, JAMF, Endpoint Central, and Jira</strong> workflows; queried <strong>9,000+ user records</strong> with Python and SQL; led a campus retired-tech sales marketing initiative.</li>
-            </ul>
-          </article>
-
-          <article class="card role" data-filter-item="role" data-tags="leadership data">
-            <header class="role__head">
-              <h3 class="role__heading">
-                <span class="role__org">Reelware Creative</span>
-                <span class="role__title">Founder &amp; Operator</span>
-              </h3>
-              <ul class="tags" aria-label="Focus tags">
-                <li><span class="tag tag--leadership">LEADERSHIP &amp; OPS</span></li>
-                <li><span class="tag tag--data">DATA &amp; TECH</span></li>
-              </ul>
-            </header>
-            <ul class="role__bullets">
-              <li>Founded and operated a digital video production service for e-commerce brands, managing <strong>client outreach, project scoping, billing, and automated delivery workflows</strong>.</li>
-            </ul>
-          </article>
+              <div class="role__stack">
+                <span class="role__stack-label">Stack</span>
+                <ul class="chips chips--sm" aria-label="Technical Support stack">
+                  <li class="chip">Active Directory</li>
+                  <li class="chip">Microsoft Entra ID</li>
+                  <li class="chip">JAMF</li>
+                  <li class="chip">Endpoint Central</li>
+                  <li class="chip">Jira</li>
+                  <li class="chip">Windows Server</li>
+                  <li class="chip">Python</li>
+                  <li class="chip">SQL</li>
+                  <li class="chip">Linux</li>
+                  <li class="chip">Live AV</li>
+                </ul>
+              </div>
+            </article>
+          </div>
         </div>
       </section>
 
-      <!-- 03 · Education -->
-      <section class="section" aria-labelledby="education-title">
+      <!-- 03 · Education & Recognition -->
+      <section class="section" id="education" aria-labelledby="education-title">
         <header class="section__head">
-          <span class="section__num" aria-hidden="true">03</span>
-          <h2 id="education-title">Education</h2>
-          <span class="section__rule" aria-hidden="true"></span>
+          <span class="section__ghost" aria-hidden="true">03</span>
+          <div class="section__titles">
+            <p class="section__kicker">Academics // Honors &amp; Notes</p>
+            <h2 id="education-title">Education &amp; Recognition</h2>
+          </div>
+          <span class="section__meta" aria-hidden="true">[ B.S. // 2027 ]</span>
         </header>
-        <article class="card edu">
-          <div class="edu__head">
-            <div class="edu__program">
-              <h3 class="edu__school">University of Northwestern – St. Paul</h3>
-              <p class="edu__degree">B.S. in Computer Science</p>
+        <div class="edu-layout">
+          <article class="card edu">
+            <div class="edu__head">
+              <div class="edu__program">
+                <span class="edu__eyebrow">Bachelor of Science</span>
+                <h3 class="edu__school">University of Northwestern – St. Paul</h3>
+                <p class="edu__degree">B.S. in Computer Science</p>
+                <p class="edu__loc">Roseville, MN</p>
+              </div>
+              <div class="edu__stats">
+                <p class="edu__date"><time datetime="2027-05">Expected May 2027</time></p>
+                <p class="edu__gpa"><span class="edu__gpa-label">GPA</span> <span class="edu__gpa-value">3.93</span> <span class="edu__gpa-max">/ 4.00</span></p>
+              </div>
             </div>
-            <div class="edu__meta">
-              <p class="edu__date"><time datetime="2027-05">Expected May 2027</time></p>
-              <p class="edu__gpa"><span class="edu__gpa-label">GPA</span> 3.93 / 4.00</p>
+            <div class="edu__coursework">
+              <div class="edu__group">
+                <h4 class="micro-label">Core Coursework</h4>
+                <ul class="chips" aria-label="Core coursework">
+                  <li class="chip">Systems Analysis &amp; Design</li>
+                  <li class="chip">Data Mining</li>
+                  <li class="chip">Data Structures</li>
+                  <li class="chip">Operating Systems</li>
+                  <li class="chip">Computer Security</li>
+                </ul>
+              </div>
+              <div class="edu__group">
+                <h4 class="micro-label">Additional Coursework</h4>
+                <ul class="chips" aria-label="Additional coursework">
+                  <li class="chip">Database Systems</li>
+                  <li class="chip">Data Science</li>
+                  <li class="chip">Network Routing</li>
+                  <li class="chip">Python Programming</li>
+                  <li class="chip">Java Programming</li>
+                  <li class="chip">C++ Programming</li>
+                  <li class="chip">Microsoft Excel</li>
+                </ul>
+              </div>
             </div>
-          </div>
-          <div class="edu__coursework">
-            <h4 class="micro-label">Relevant Coursework</h4>
-            <ul class="chips" aria-label="Relevant coursework">
-              <li class="chip">Systems Analysis &amp; Design</li>
-              <li class="chip">Data Mining</li>
-              <li class="chip">Data Structures</li>
-              <li class="chip">Operating Systems</li>
-              <li class="chip">Computer Security</li>
+          </article>
+
+          <aside class="card honors" aria-labelledby="honors-title">
+            <div class="honors__head">
+              <h3 id="honors-title" class="honors__title">Honors &amp; Notes</h3>
+              <span class="honors__tag" aria-hidden="true">SIDE NOTES</span>
+            </div>
+            <ul class="honors__list">
+              <li class="honor">
+                <span class="honor__year">College</span>
+                <div class="honor__body">
+                  <p class="honor__name">Volunteer — Roseville Baptist Church &amp; Eagan Hills Church</p>
+                  <p class="honor__meta">Community involvement alongside coursework in the Twin Cities</p>
+                </div>
+              </li>
+              <li class="honor">
+                <span class="honor__year">2024</span>
+                <div class="honor__body">
+                  <p class="honor__name">Presidential Scholarship — University of Northwestern – St. Paul</p>
+                  <p class="honor__meta">Merit award recognizing academic achievement</p>
+                </div>
+              </li>
+              <li class="honor">
+                <span class="honor__year">2024</span>
+                <div class="honor__body">
+                  <p class="honor__name">Maple Grove Lions Club / Dick Reimer Scholarship</p>
+                  <p class="honor__meta">Class of 2024 recipient — one of 21 Maple Grove seniors recognized</p>
+                </div>
+              </li>
+              <li class="honor">
+                <span class="honor__year">2023</span>
+                <div class="honor__body">
+                  <p class="honor__name">American Legion Boys State of Minnesota</p>
+                  <p class="honor__meta">Elected State Party Chair, President of the Senate &amp; Senator</p>
+                </div>
+              </li>
             </ul>
-          </div>
-        </article>
+          </aside>
+        </div>
       </section>
 
       <!-- 04 · Technical Toolkit -->
-      <section class="section" aria-labelledby="toolkit-title" data-filter-section data-tags="data">
+      <section class="section" id="toolkit" aria-labelledby="toolkit-title" data-filter-section>
         <header class="section__head">
-          <span class="section__num" aria-hidden="true">04</span>
-          <h2 id="toolkit-title">Technical Toolkit</h2>
-          <span class="section__rule" aria-hidden="true"></span>
+          <span class="section__ghost" aria-hidden="true">04</span>
+          <div class="section__titles">
+            <p class="section__kicker">Capabilities // Stack</p>
+            <h2 id="toolkit-title">Technical Toolkit</h2>
+          </div>
+          <span class="section__meta" aria-hidden="true">[ 5 GROUPS ]</span>
         </header>
         <div class="toolkit-grid">
-          <div class="card tool-group" data-filter-item="tool" data-tags="data">
-            <h3 class="tool-group__title"><span class="tool-group__mark" aria-hidden="true"></span>Data &amp; Analytics</h3>
+          <div class="card tool-group tool-group--4" data-filter-item="tool" data-tags="data">
+            <h3 class="tool-group__title"><span class="tool-group__idx" aria-hidden="true">T-01</span>Data &amp; Analytics<span class="tool-group__count" aria-hidden="true">11 ITEMS</span></h3>
             <ul class="chips">
               <li class="chip">SQL</li>
               <li class="chip">Snowflake</li>
+              <li class="chip">Oracle</li>
               <li class="chip">PowerBI</li>
               <li class="chip">Streamlit</li>
               <li class="chip">Automated ETL &amp; Reconciliation</li>
+              <li class="chip">Cloud Data Warehousing</li>
+              <li class="chip">Source-to-Target Mapping</li>
+              <li class="chip">Data Reconciliation</li>
+              <li class="chip">Stored Procedures</li>
+              <li class="chip">SQL Optimization</li>
             </ul>
           </div>
-          <div class="card tool-group" data-filter-item="tool" data-tags="data">
-            <h3 class="tool-group__title"><span class="tool-group__mark" aria-hidden="true"></span>Languages &amp; Scripting</h3>
+          <div class="card tool-group tool-group--2" data-filter-item="tool" data-tags="data">
+            <h3 class="tool-group__title"><span class="tool-group__idx" aria-hidden="true">T-02</span>AI &amp; Automation<span class="tool-group__count" aria-hidden="true">6 ITEMS</span></h3>
+            <ul class="chips">
+              <li class="chip">LLM Agents</li>
+              <li class="chip">Agentic Workflows</li>
+              <li class="chip">Prompt Engineering</li>
+              <li class="chip">Automic Workload Automation</li>
+              <li class="chip">Claude Code</li>
+              <li class="chip">CI/CD Pipelines</li>
+            </ul>
+          </div>
+          <div class="card tool-group tool-group--2" data-filter-item="tool" data-tags="data">
+            <h3 class="tool-group__title"><span class="tool-group__idx" aria-hidden="true">T-03</span>Languages &amp; Scripting<span class="tool-group__count" aria-hidden="true">8 ITEMS</span></h3>
             <ul class="chips">
               <li class="chip">Python</li>
+              <li class="chip">Java</li>
+              <li class="chip">C</li>
+              <li class="chip">C++</li>
               <li class="chip">C#</li>
               <li class="chip">JavaScript</li>
               <li class="chip">HTML/CSS</li>
               <li class="chip">Bash</li>
             </ul>
           </div>
-          <div class="card tool-group" data-filter-item="tool" data-tags="data">
-            <h3 class="tool-group__title"><span class="tool-group__mark" aria-hidden="true"></span>Platforms &amp; Operations</h3>
+          <div class="card tool-group tool-group--4" data-filter-item="tool" data-tags="data">
+            <h3 class="tool-group__title"><span class="tool-group__idx" aria-hidden="true">T-04</span>Platforms &amp; Operations<span class="tool-group__count" aria-hidden="true">11 ITEMS</span></h3>
             <ul class="chips">
               <li class="chip">Linux/Unix</li>
+              <li class="chip">Windows Server</li>
+              <li class="chip">macOS</li>
               <li class="chip">Git</li>
               <li class="chip">Active Directory</li>
+              <li class="chip">Microsoft Entra ID</li>
               <li class="chip">JAMF</li>
               <li class="chip">Endpoint Central</li>
               <li class="chip">Jira</li>
               <li class="chip">Cloudflare</li>
+              <li class="chip">ITIL</li>
+            </ul>
+          </div>
+          <div class="card tool-group tool-group--6 tool-group--leadership" data-filter-item="tool" data-tags="leadership data">
+            <h3 class="tool-group__title"><span class="tool-group__idx" aria-hidden="true">T-05</span>Business &amp; Delivery<span class="tool-group__count" aria-hidden="true">6 ITEMS</span></h3>
+            <ul class="chips">
+              <li class="chip">Stakeholder Alignment</li>
+              <li class="chip">Requirements Gathering</li>
+              <li class="chip">Executive Reporting</li>
+              <li class="chip">Cross-Functional Collaboration</li>
+              <li class="chip">Technical Documentation</li>
+              <li class="chip">Agile Delivery</li>
             </ul>
           </div>
         </div>
       </section>
 
+      <!-- Footer -->
       <footer class="footer">
-        <div class="footer__main">
-          <p class="footer__name">Jedd Fehr <span class="footer__sep" aria-hidden="true">·</span> St. Paul / Twin Cities, MN</p>
-          <p class="footer__meta">Resume Brief <span aria-hidden="true">//</span> <span id="year">2026</span></p>
+        <div class="footer__cta">
+          <div class="footer__cta-copy">
+            <p class="footer__eyebrow">Next // Spring 2027 Industry Capstone</p>
+            <h2 class="footer__headline">Let’s turn complex systems into <em>reliable outcomes.</em></h2>
+          </div>
+          <div class="footer__cta-actions">
+            <a class="btn btn--primary btn--lg" href="mailto:jedd.fehr@gmail.com">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              <span class="btn__label">Email Jedd</span>
+            </a>
+            <a class="btn btn--ghost btn--lg" href="./resume.pdf" download="Jedd_Fehr_Resume.pdf" data-resume-download>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span class="btn__label">Download Resume PDF</span>
+            </a>
+          </div>
         </div>
-        <a class="footer__top" href="#main">Back to top <span aria-hidden="true">↑</span></a>
+        <div class="footer__bar">
+          <p class="footer__sig">Jedd Fehr <span aria-hidden="true">·</span> St. Paul / Twin Cities, MN</p>
+          <ul class="footer__links" aria-label="Profile links">
+            <li><a href="https://github.com/jedd-fehr7" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/jedd-fehr" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+            <li><a href="mailto:jedd.fehr@gmail.com">Email</a></li>
+            <li><a href="tel:+16127597398">612-759-7398</a></li>
+          </ul>
+          <p class="footer__meta">Resume Brief <span aria-hidden="true">//</span> <span id="year">2026</span> <span aria-hidden="true">·</span> Zero dependencies <span aria-hidden="true">·</span> GitHub Pages</p>
+        </div>
+        <p class="footer__watermark" aria-hidden="true">JEDD FEHR</p>
       </footer>
     </div>
   </main>
+
+  <!-- Section rail (desktop) -->
+  <nav class="rail" aria-label="Section shortcuts">
+    <a class="rail__item" href="#strengths" data-rail="strengths"><span class="rail__num">01</span><span class="rail__dot" aria-hidden="true"></span><span class="rail__label">Strengths</span></a>
+    <a class="rail__item" href="#experience" data-rail="experience"><span class="rail__num">02</span><span class="rail__dot" aria-hidden="true"></span><span class="rail__label">Experience</span></a>
+    <a class="rail__item" href="#education" data-rail="education"><span class="rail__num">03</span><span class="rail__dot" aria-hidden="true"></span><span class="rail__label">Education</span></a>
+    <a class="rail__item" href="#toolkit" data-rail="toolkit"><span class="rail__num">04</span><span class="rail__dot" aria-hidden="true"></span><span class="rail__label">Toolkit</span></a>
+  </nav>
 </body>
 </html>
